@@ -156,21 +156,23 @@
             transition: opacity 0.3s ease;
         }
 
+        /* 🟢 ESTILOS DEL LOGO EN EL REPRODUCTOR */
         .radio-logo {
-            width: 90px; height: 90px; border-radius: 50%; margin: 0 auto 18px;
-            background: linear-gradient(135deg, #d4af37, #8a6d1f);
+            width: 100px; height: 100px; border-radius: 50%; margin: 0 auto 18px;
+            background: #ffffff;
             display: flex; align-items: center; justify-content: center;
             border: 3px solid rgba(212,175,55,0.6);
             box-shadow: 0 0 25px rgba(212,175,55,0.35);
             overflow: hidden; position: relative;
         }
+        .radio-logo img {
+            width: 100%; height: 100%; object-fit: cover;
+        }
         .radio-player.mode-live .radio-logo {
-            background: linear-gradient(135deg, #ff4d4d, #cc0000);
             border-color: #ff4d4d;
             animation: pulseLogo 1.5s infinite;
         }
         @keyframes pulseLogo { 0%,100%{transform:scale(1)} 50%{transform:scale(1.05)} }
-        .radio-logo .logo-placeholder { font-size: 2rem; font-weight: 800; color: #1a1a1a; }
 
         .radio-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
         .radio-title { font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase; color: #d4af37; font-weight: 600; }
@@ -305,7 +307,6 @@
         .card-body h3 { font-size: 1.2rem; font-weight: 700; color: #fff; margin-bottom: 10px; }
         .card-body p { font-size: 0.9rem; color: #999; line-height: 1.6; }
 
-        /* 🟢 Botones de acción de las tarjetas */
         .card-actions {
             display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap;
         }
@@ -396,7 +397,6 @@
         }
         .bible-btn-primary:hover { transform: translateY(-4px); }
 
-        /* 🟢 Modal de YouTube */
         .yt-modal-overlay {
             position: fixed; inset: 0; background: rgba(0,0,0,0.92);
             z-index: 5000; display: flex; align-items: center; justify-content: center;
@@ -472,20 +472,23 @@
             .cards-grid { grid-template-columns: 1fr; }
             #eventosGrid { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
             .yt-modal-close { top: 8px; right: 8px; }
+            /* Ajuste del logo para móviles */
+            .radio-logo { width: 80px; height: 80px; margin-bottom: 15px; }
         }
     </style>
 </head>
 <body>
 
     <section class="banner">
+        <!-- 🟢 AQUÍ SE HA INTEGRADO TU VIDEO DE LA CARPETA VIDEOS -->
         <video autoplay muted loop playsinline preload="auto"
-            poster="https://images.unsplash.com/photo-1438232992991-995b7058bbb3?q=80&w=1920&auto=format&fit=crop">
-            <source src="https://cdn.pixabay.com/video/2023/10/22/186115-877653483_large.mp4" type="video/mp4">
+            poster="https://i.imgur.com/0WTZRKc.jpeg">
+            <source src="videos/intro.mp4" type="video/mp4">
         </video>
         <div class="banner-content">
             <h1>Iglesia Casa de Dios "Tacachira"</h1>
             <div class="divider"></div>
-            <p>Un lugar de fe, esperanza y comunidad</p>
+            <p>Somos Mas Que Vencedores en Cristo Jesus</p>
         </div>
     </section>
 
@@ -554,7 +557,11 @@
         <div class="radio-player-content" id="radioPlayerContent">
             <button class="collapse-btn" id="collapseBtn" title="Recoger reproductor">✕</button>
 
-            <div class="radio-logo"><span class="logo-placeholder">IT</span></div>
+            <!-- 🟢 LOGO INTEGRADO CON EL ENLACE DE IMGUR -->
+            <div class="radio-logo">
+                <img src="https://i.imgur.com/0WTZRKc.jpeg" alt="Logo Iglesia Casa de Dios Tacachira" title="Iglesia Casa de Dios Tacachira">
+            </div>
+            
             <div class="radio-header">
                 <span class="radio-title" id="radioTitle">Radio Tacachira</span>
                 <span class="radio-status off" id="radioStatus">
@@ -694,7 +701,7 @@
         }
 
         // ============================================
-        // 🟢 MODAL DE YOUTUBE
+        // MODAL DE YOUTUBE
         // ============================================
         window.openYouTube = function(videoId) {
             if (!videoId) return;
